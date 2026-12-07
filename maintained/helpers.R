@@ -100,18 +100,25 @@ fit_ols_pretreatment_hc2 <- function(outcomes, pre_outcomes, labels, data, se_ty
 # Every table script writes the same pair: a CSV at full precision, which is what
 # the ground truth reads and what a fresh run is diffed against, and a LaTeX
 # version rounded the way the appendix rounds it, which is what the report shows.
+# A cell rounds before it prints and drops the sign of zero. The serious-force constant in
+# Tables C.11 and C.15 is zero up to floating-point noise, about 1e-14 on either side, so
+# formatC() alone printed "-0.0" or "0.0" from one machine to the next (2026-12-07).
+format_cell <- function(x, digits) {
+  formatC(round(x, digits) + 0, format = "f", digits = digits, big.mark = ",")
+}
+
 write_dim_table <- function(tab, stem, caption) {
   write_csv(tab, file.path(out_dir, paste0(stem, ".csv")))
 
   display <- tab |>
     transmute(
       Outcome = outcome,
-      Estimate = formatC(estimate, format = "f", digits = 1, big.mark = ","),
-      SE = paste0("(", formatC(std_error, format = "f", digits = 1, big.mark = ","), ")"),
-      Constant = formatC(constant, format = "f", digits = 1, big.mark = ","),
-      `Constant SE` = paste0("(", formatC(constant_se, format = "f", digits = 1, big.mark = ","), ")"),
+      Estimate = format_cell(estimate, 1),
+      SE = paste0("(", format_cell(std_error, 1), ")"),
+      Constant = format_cell(constant, 1),
+      `Constant SE` = paste0("(", format_cell(constant_se, 1), ")"),
       N = formatC(n, format = "d", big.mark = ","),
-      `R2` = formatC(r_squared, format = "f", digits = 3)
+      `R2` = format_cell(r_squared, 3)
     )
 
   kable(display, format = "latex", booktabs = TRUE, caption = caption, escape = TRUE) |>
