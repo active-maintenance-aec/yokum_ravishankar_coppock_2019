@@ -7,6 +7,17 @@ format:
     toc: true
   pdf:
     output-file: yokum_ravishankar_coppock_2019_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
+        \usepackage{fvextra}
+        \fvset{breaklines, breakanywhere}
+        \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines, breakanywhere}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines, commandchars=\\\{\}}
     toc: true
     number-sections: true
 ---
@@ -27,7 +38,20 @@ latex_out <- knitr::is_latex_output()
 show_table <- function(data, caption) {
   out <- kable(data, booktabs = TRUE, caption = caption)
   if (latex_out) {
-    kable_styling(out, latex_options = c("striped", "hold_position", "scale_down"))
+    # Under Quarto kable() returns a longtable, which scale_down cannot resize. Instead,
+    # cap the widest columns at a common width so their text wraps inside the page.
+    chars <- vapply(seq_along(data), function(i) {
+      max(nchar(c(names(data)[i], as.character(data[[i]])), type = "width"), na.rm = TRUE)
+    }, numeric(1))
+    natural <- 0.15 * chars
+    budget <- 14.8 - 0.42 * length(data)
+    cap <- max(natural)
+    while (sum(pmin(natural, cap)) > budget && cap > 1) cap <- cap - 0.05
+    out <- kable_styling(out, latex_options = c("striped", "hold_position"), font_size = 8)
+    for (i in which(natural > cap)) {
+      out <- column_spec(out, i, width = sprintf("%.2fcm", cap))
+    }
+    out
   } else {
     out
   }

@@ -75,7 +75,7 @@ can also be run on its own.
 # Summary
 
 **Does the deposited archive run?** Yes. All four deposited scripts
-execute at exit status 0 under R 4.6.2 and current package versions. The
+execute at exit status 0 under R 4.6.1 and current package versions. The
 only complaints are a deprecation warning and a layout warning, both
 from the two coefficient plot scripts.
 
@@ -535,18 +535,18 @@ not list has appeared. The deposit’s own scripts are never executed
 inside `original/`, which is what a checksum gate placed after the fact
 would fail to catch.
 
-| Package    | Version |
-|:-----------|:--------|
-| tidyverse  | 2.0.0   |
-| estimatr   | 2.0.1   |
-| broom      | 1.0.13  |
-| ggplot2    | 4.0.3   |
-| readr      | 2.2.0   |
-| dplyr      | 1.2.1   |
-| purrr      | 1.2.2   |
-| knitr      | 1.52    |
-| kableExtra | 1.4.1   |
-| here       | 1.0.2   |
-| openssl    | 2.5.0   |
+| Package    | Version    |
+|:-----------|:-----------|
+| tidyverse  | 2.0.0      |
+| estimatr   | 2.0.1.9000 |
+| broom      | 1.0.13     |
+| ggplot2    | 4.0.3      |
+| readr      | 2.2.0      |
+| dplyr      | 1.2.1      |
+| purrr      | 1.2.2      |
+| knitr      | 1.52       |
+| kableExtra | 1.4.1      |
+| here       | 1.0.2      |
+| openssl    | 2.4.2      |
 
-R environment. Rendered under R version 4.6.2 (2026-10-29).
+R environment. Rendered under R version 4.6.1 (2026-06-24).
