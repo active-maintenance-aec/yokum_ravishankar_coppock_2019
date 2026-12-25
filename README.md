@@ -101,13 +101,14 @@ computed truth value; 14 hold and 3 do not.
 
 **Does the paper agree with itself?** In 5 places it does not, and those
 are collected in `yokum_ravishankar_coppock_2019_errata.pdf` at the root
-of this repository as five entries. Two figure captions name a window an
+of this repository as six entries. Two figure captions name a window an
 order of magnitude shorter than the one their figures cover, and because
 they carry the same error they are one entry; the rest are a compliance
 figure that disagrees with the article’s own Table C.37, a pilot count
-that disagrees with its own Table A.1, and a cross-reference that points
-at a section the supplement does not have. None of them changes a
-conclusion, and none touches an estimate.
+that disagrees with its own Table A.1, a cross-reference that points at
+a section the supplement does not have, a misspelled run-in heading, and
+a doubled word in the supplement. None of them changes a conclusion, and
+none touches an estimate.
 
 # The paper
 
@@ -453,7 +454,7 @@ precision.
 
 # Errata
 
-The five corrections to the published text are collected in
+The six corrections to the published text are collected in
 `yokum_ravishankar_coppock_2019_errata.pdf`, built from `errata.qmd` at
 the root of this repository with every corrected value computed at
 render time from `maintained/output/`. That file also writes
@@ -477,6 +478,10 @@ estimate.
 4.  Appendix A.1 says the alternate measurement plots are “provided in
     Section 4.” The supplement’s sections are lettered A through G; the
     plots are Figure D.2, in Appendix D.
+5.  The article’s data availability statement is headed “Data
+    Availablity.” The heading should read “Data Availability.”
+6.  Supplement p. 64 applies the analysis plan “to the the 5th and 7th
+    police districts.” One “the” is extra.
 
 This is separate from the corrections the rewrite makes to the deposited
 code, which are described above and are errors in the archive rather
@@ -515,7 +520,7 @@ significant difference “in either the 90-day period before or after”.
 The published axis runs from 750 days before deployment to 500 days
 after, and the underlying panel covers 690 days before and 510 after.
 The window in the caption is not the window in the plot, and the
-correction is the first entry in the errata.
+correction is the third entry in the errata.
 
 # Verification
 

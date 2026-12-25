@@ -186,7 +186,7 @@ The first run downloads the deposited archive from OSF, which is 176 MB, and ver
 
 **Does the maintained rewrite reproduce the paper?** Yes, on everything the deposit can support. Of `r n_checkable` checkable published values, `r n_rewrite_1` agree to the precision the paper prints and `r n_rewrite_0` do not. A further `r n_rewrite_na` rows record published quantities that no deposit could reproduce, almost all of them because the officer covariates behind the covariate-adjusted results cannot be published without identifying individual officers. Beside the numeric comparisons, `r n_holds_true + n_holds_false` claims the paper states in words are given a computed truth value; `r n_holds_true` hold and `r n_holds_false` do not.
 
-**Does the paper agree with itself?** In `r n_paper_internal` places it does not, and those are collected in `yokum_ravishankar_coppock_2019_errata.pdf` at the root of this repository as `r spell(n_errata)` entries. Two figure captions name a window an order of magnitude shorter than the one their figures cover, and because they carry the same error they are one entry; the rest are a compliance figure that disagrees with the article's own Table C.37, a pilot count that disagrees with its own Table A.1, and a cross-reference that points at a section the supplement does not have. None of them changes a conclusion, and none touches an estimate.
+**Does the paper agree with itself?** In `r n_paper_internal` places it does not, and those are collected in `yokum_ravishankar_coppock_2019_errata.pdf` at the root of this repository as `r spell(n_errata)` entries. Two figure captions name a window an order of magnitude shorter than the one their figures cover, and because they carry the same error they are one entry; the rest are a compliance figure that disagrees with the article's own Table C.37, a pilot count that disagrees with its own Table A.1, a cross-reference that points at a section the supplement does not have, a misspelled run-in heading, and a doubled word in the supplement. None of them changes a conclusion, and none touches an estimate.
 
 # The paper
 
@@ -414,6 +414,8 @@ The `r spell(n_errata)` corrections to the published text are collected in `yoku
 2. The Methods section says treatment officers uploaded about 665 videos a year. The figure implied by the article's own Table C.37, and produced by the analysis sample, is `r sprintf("%.0f", videos_treated)`.
 3. Appendix A says 180 officers in the pilot were not given cameras. The article's own Table A.1 gives `r pilot$control[1]` in `r pilot$block[1]` and `r pilot$control[2]` in `r pilot$block[2]`, which is `r sum(pilot$control)`. The treated count in the same sentence, `r sum(pilot$bwc)`, is exactly right.
 4. Appendix A.1 says the alternate measurement plots are "provided in Section 4." The supplement's sections are lettered A through G; the plots are Figure D.2, in Appendix D.
+5. The article's data availability statement is headed "Data Availablity." The heading should read "Data Availability."
+6. Supplement p. 64 applies the analysis plan "to the the 5th and 7th police districts." One "the" is extra.
 
 This is separate from the corrections the rewrite makes to the deposited code, which are described above and are errors in the archive rather than in the article.
 
@@ -454,7 +456,7 @@ agreement <- figure_c1 |>
 
 None of the published figures prints a number, so each figure script writes a CSV of the values it plots and the ground truth compares those. Figure C.1 plots the same unadjusted estimates the appendix tables print, and across `r agreement$n_pairs` outcomes, matched on the outcome column name rather than the printed label, the largest absolute difference between the figure's values and the tables' is `r format(agreement$max_difference, digits = 2)`. Figures E.3 and E.4 plot 432 district by period rates each, reproduced from the deposited officer-day panel.
 
-One caption does not describe its figure. Figures E.3 and E.4 are captioned "90 days before and after BWC deployment" and say there is no significant difference "in either the 90-day period before or after". The published axis runs from 750 days before deployment to 500 days after, and the underlying panel covers `r window_before` days before and `r window_after` after. The window in the caption is not the window in the plot, and the correction is the first entry in the errata.
+One caption does not describe its figure. Figures E.3 and E.4 are captioned "90 days before and after BWC deployment" and say there is no significant difference "in either the 90-day period before or after". The published axis runs from 750 days before deployment to 500 days after, and the underlying panel covers `r window_before` days before and `r window_after` after. The window in the caption is not the window in the plot, and the correction is the third entry in the errata.
 
 # Verification
 

@@ -257,6 +257,19 @@ entries <- tribble(
   "[[Data Availability.]]",
   "",
   "",
+  NA_character_,
+
+  # Found by an outside review of the programme and confirmed on the rendered
+  # supplement page: the preanalysis plan analysis document the supplement
+  # reproduces, app. p. 64, prints "to the the 5th and 7th police districts".
+  # Appended in discovery order.
+  6, "wording", "reading", "brief",
+  "A doubled word in the pilot analysis document",
+  "app. p. 64",
+  "In this document, we apply the analysis plan detailed in the main pre-analysis plan document to the [[the]] 5th and 7th police districts, the two jurisdictions involved in the pilot.",
+  "In this document, we apply the analysis plan detailed in the main pre-analysis plan document to the 5th and 7th police districts, the two jurisdictions involved in the pilot.",
+  "",
+  "",
   NA_character_
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values), as.character))
@@ -333,7 +346,7 @@ bold <- function(x) str_replace_all(x, "\\[\\[(.*?)\\]\\]", "**\\1**")
 plain <- function(x) str_remove_all(x, "\\[\\[|\\]\\]")
 ```
 
-This note lists `r spell(nrow(entries))` corrections to "A randomized control trial evaluating the effects of police body-worn cameras," published in the *Proceedings of the National Academy of Sciences* 116(21):10329--10332, doi [10.1073/pnas.1814773116](https://doi.org/10.1073/pnas.1814773116). The first is a compliance figure that disagrees with the article's own Table C.37; the second a count that disagrees with the article's own Table A.1; the third two figure captions that misstate the window the figures cover; the fourth a cross-reference to a section the supplement does not have; the fifth a misspelling in a run-in heading. **None changes any conclusion of the paper.** Every treatment effect estimate, standard error, constant and sample size in Tables C.5 through C.37 reproduces exactly, and no estimate anywhere in the article moves.
+This note lists `r spell(nrow(entries))` corrections to "A randomized control trial evaluating the effects of police body-worn cameras," published in the *Proceedings of the National Academy of Sciences* 116(21):10329--10332, doi [10.1073/pnas.1814773116](https://doi.org/10.1073/pnas.1814773116). The first is a compliance figure that disagrees with the article's own Table C.37; the second a count that disagrees with the article's own Table A.1; the third two figure captions that misstate the window the figures cover; the fourth a cross-reference to a section the supplement does not have; the fifth a misspelling in a run-in heading; the sixth a doubled word in the supplement. **None changes any conclusion of the paper.** Every treatment effect estimate, standard error, constant and sample size in Tables C.5 through C.37 reproduces exactly, and no estimate anywhere in the article moves.
 
 The numbers in the corrected sentences and every number in the notes beneath them are computed from the deposited replication archive ([10.17605/OSF.IO/P6VUH](https://doi.org/10.17605/OSF.IO/P6VUH)) at the time this document is rendered. The code and output supporting the corrections are at [github.com/active-maintenance-aec/yokum_ravishankar_coppock_2019](https://github.com/active-maintenance-aec/yokum_ravishankar_coppock_2019).
 
